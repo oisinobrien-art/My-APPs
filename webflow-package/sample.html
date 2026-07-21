@@ -1,0 +1,53 @@
+<!-- @dsCard group="Daná App" viewport="700x900" subtitle="Vanilla HTML/CSS/JS — paste-ready in a Webflow Embed element" name="Webflow-ready markup sample" -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="dana-tokens.css">
+<link rel="stylesheet" href="dana-components.css">
+</head>
+<body style="margin:0;background:var(--surface-page);padding:24px;font-family:var(--font-body)">
+
+<div style="display:flex;flex-direction:column;gap:24px;max-width:420px">
+
+  <div class="dana-steps">
+    <div class="dana-step is-done"><div class="dana-step__dot">✓</div><div class="dana-step__label">Capture</div></div>
+    <div class="dana-steps__connector is-done"></div>
+    <div class="dana-step is-current"><div class="dana-step__dot">2</div><div class="dana-step__label">Details</div></div>
+    <div class="dana-steps__connector"></div>
+    <div class="dana-step"><div class="dana-step__dot">3</div><div class="dana-step__label">Estimate</div></div>
+  </div>
+
+  <div class="dana-capture-tabs">
+    <button class="dana-capture-tab is-active" data-capture-key="photo"><span class="dana-capture-tab__icon">📷</span>Photo</button>
+    <button class="dana-capture-tab" data-capture-key="voice"><span class="dana-capture-tab__icon">🎙</span>Voice</button>
+    <button class="dana-capture-tab" data-capture-key="upload"><span class="dana-capture-tab__icon">⬆</span>Upload</button>
+    <button class="dana-capture-tab" data-capture-key="type"><span class="dana-capture-tab__icon">⌨</span>Type</button>
+  </div>
+
+  <label class="dana-input">
+    <input type="text" placeholder="e.g. exhaust rattling on my Golf">
+  </label>
+
+  <label style="display:flex;align-items:center;gap:12px;font-size:16px;color:var(--text-primary);cursor:pointer">
+    <span class="dana-switch"><span class="dana-switch__knob"></span></span>
+    Connect me with a provider
+  </label>
+
+  <div class="dana-card dana-card--inverse">
+    <div style="font-family:var(--font-body);font-weight:700;font-size:14px;opacity:.75">ESTIMATED COST</div>
+    <div style="font-family:var(--font-display);font-weight:700;font-size:44px;margin-top:4px">€180–€240</div>
+  </div>
+
+  <div style="display:flex;gap:12px">
+    <button class="dana-btn dana-btn--secondary dana-btn--lg">Save</button>
+    <button class="dana-btn dana-btn--accent dana-btn--lg" style="flex:1">Find someone to do it</button>
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <span class="dana-tag dana-tag--success">Estimate ready</span>
+    <span class="dana-tag dana-tag--accent dana-tag--sharp">NEW</span>
+  </div>
+
+</div>
+
+<script src="dana-embed.js"></script>
+</body></html>

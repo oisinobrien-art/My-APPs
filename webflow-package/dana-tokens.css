@@ -1,0 +1,36 @@
+/* Daná tokens — paste into Webflow: Site Settings → Custom Code → Head Code, wrapped in <style></style>.
+   (Or host this file and <link> it — Webflow Enterprise/Site plans support hosted custom code via the Assets/CDN too.) */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink-900: #0B1F1C; --ink-800: #16302B; --ink-700: #22433C; --ink-600: #33584F;
+  --neutral-0: #FFFFFF; --neutral-50: #F7F7F5; --neutral-100: #EFEFEB; --neutral-200: #E2E1DB;
+  --neutral-300: #C9C7BE; --neutral-400: #A8A69C; --neutral-500: #82807A; --neutral-600: #5F5D58;
+  --teal-50: #E6F5F0; --teal-100: #C1E8DB; --teal-200: #93D5C0; --teal-300: #5FBCA3; --teal-400: #2FA184;
+  --teal-500: #0F6E5C; --teal-600: #0B5A4A; --teal-700: #094839; --teal-800: #073A2E;
+  --coral-50: #FFEDE6; --coral-100: #FFD3C0; --coral-200: #FFAD86; --coral-300: #FF8757;
+  --coral-400: #FF6A3D; --coral-500: #E85425; --coral-600: #C1401A;
+  --success-500: #1F9D55; --success-100: #DEF3E5; --warning-500: #E8A020; --warning-100: #FBEBD0;
+  --error-500: #E23D3D; --error-100: #FBE0E0;
+
+  --surface-page: var(--neutral-50); --surface-card: var(--neutral-0); --surface-sunken: var(--neutral-100);
+  --surface-inverse: var(--ink-900); --border-subtle: var(--neutral-200); --border-default: var(--neutral-300);
+  --text-primary: var(--ink-900); --text-secondary: var(--ink-700); --text-muted: var(--neutral-500);
+  --text-on-inverse: var(--neutral-0); --text-on-brand: var(--neutral-0);
+  --brand-primary: var(--teal-500); --brand-primary-hover: var(--teal-600); --brand-primary-press: var(--teal-700);
+  --brand-primary-subtle: var(--teal-50); --accent-primary: var(--coral-400); --accent-primary-hover: var(--coral-500);
+  --accent-primary-subtle: var(--coral-50); --focus-ring: var(--teal-400);
+
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px;
+  --touch-target-min: 48px; --container-max: 1120px;
+
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 999px; --radius-sharp: 0px;
+  --shadow-sm: 0 1px 2px rgba(11,31,28,0.06); --shadow-md: 0 4px 12px rgba(11,31,28,0.08); --shadow-lg: 0 12px 32px rgba(11,31,28,0.12);
+  --shadow-focus: 0 0 0 3px var(--focus-ring);
+  --ease-standard: cubic-bezier(0.4,0,0.2,1); --ease-bounce: cubic-bezier(0.34,1.56,0.64,1);
+  --duration-fast: 120ms; --duration-standard: 200ms;
+}

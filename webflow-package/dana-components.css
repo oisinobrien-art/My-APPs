@@ -1,0 +1,84 @@
+/* Daná component classes — build the matching element in Webflow Designer, then add these as Webflow "Combo Classes"
+   (base class + variant class), OR paste this whole file into a page-level Custom Code embed <style> block.
+   Requires dana-tokens.css loaded first. */
+
+/* Button — Designer: a Link Block or Button element */
+.dana-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:var(--radius-pill);
+  cursor:pointer; font-family:var(--font-body); font-weight:700; border:1px solid transparent; text-decoration:none;
+  transition:transform var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard); }
+.dana-btn--md { padding:12px 20px; font-size:16px; min-height:48px; }
+.dana-btn--sm { padding:8px 16px; font-size:14px; min-height:40px; }
+.dana-btn--lg { padding:16px 28px; font-size:18px; min-height:56px; }
+.dana-btn--primary { background:var(--brand-primary); color:var(--text-on-brand); }
+.dana-btn--primary:hover { background:var(--brand-primary-hover); transform:translateY(-1px); }
+.dana-btn--accent { background:var(--accent-primary); color:var(--text-on-brand); }
+.dana-btn--accent:hover { background:var(--accent-primary-hover); transform:translateY(-1px); }
+.dana-btn--secondary { background:var(--surface-card); color:var(--text-primary); border-color:var(--border-default); }
+.dana-btn--secondary:hover { background:var(--surface-sunken); }
+.dana-btn--ghost { background:transparent; color:var(--brand-primary); }
+.dana-btn--ghost:hover { background:var(--brand-primary-subtle); }
+.dana-btn[disabled], .dana-btn--disabled { opacity:.5; cursor:not-allowed; pointer-events:none; }
+
+/* Icon button — Designer: a Div Block set to flex/grid, place an icon inside */
+.dana-icon-btn { width:48px; height:48px; border-radius:var(--radius-pill); display:grid; place-items:center; cursor:pointer;
+  transition:background var(--duration-fast) var(--ease-standard); }
+.dana-icon-btn--sm { width:40px; height:40px; } .dana-icon-btn--lg { width:56px; height:56px; }
+.dana-icon-btn--primary { background:var(--brand-primary); color:var(--text-on-inverse); }
+.dana-icon-btn--primary:hover { background:var(--brand-primary-hover); }
+.dana-icon-btn--secondary { background:var(--surface-card); color:var(--text-primary); border:1px solid var(--border-default); }
+.dana-icon-btn--secondary:hover { background:var(--surface-sunken); }
+.dana-icon-btn--inverse { background:var(--surface-inverse); color:var(--text-on-inverse); }
+
+/* Tag — Designer: a Text Block wrapped in a Div */
+.dana-tag { display:inline-flex; align-items:center; padding:6px 12px; border-radius:var(--radius-pill);
+  font-family:var(--font-body); font-weight:700; font-size:14px; letter-spacing:.02em; }
+.dana-tag--sharp { border-radius:var(--radius-sharp); text-transform:uppercase; }
+.dana-tag--neutral { background:var(--surface-sunken); color:var(--text-secondary); }
+.dana-tag--brand { background:var(--brand-primary-subtle); color:var(--teal-700); }
+.dana-tag--accent { background:var(--accent-primary-subtle); color:var(--coral-600); }
+.dana-tag--success { background:var(--success-100); color:var(--success-500); }
+.dana-tag--warning { background:var(--warning-100); color:#8a5a10; }
+
+/* Switch — Designer: a Div (.dana-switch) containing a Div (.dana-switch__knob); toggle via dana-embed.js or Webflow interactions */
+.dana-switch { width:48px; height:28px; border-radius:var(--radius-pill); position:relative; background:var(--neutral-300);
+  transition:background var(--duration-standard) var(--ease-standard); cursor:pointer; flex-shrink:0; }
+.dana-switch.is-on { background:var(--brand-primary); }
+.dana-switch__knob { position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:var(--neutral-0);
+  box-shadow:var(--shadow-sm); transition:left var(--duration-standard) var(--ease-bounce); }
+.dana-switch.is-on .dana-switch__knob { left:23px; }
+
+/* Input — Designer: Webflow's native Form Input, remove default styling then apply */
+.dana-input { display:flex; align-items:center; gap:10px; padding:0 16px; height:48px; border-radius:var(--radius-md);
+  background:var(--surface-card); border:1.5px solid var(--border-default); transition:border-color var(--duration-fast), box-shadow var(--duration-fast); }
+.dana-input:focus-within { border-color:var(--brand-primary); box-shadow:var(--shadow-focus); }
+.dana-input--error { border-color:var(--error-500); }
+.dana-input input, .dana-textarea textarea { border:none; outline:none; flex:1; font-family:var(--font-body); font-size:16px; color:var(--text-primary); background:transparent; width:100%; }
+.dana-textarea { padding:16px; border-radius:var(--radius-md); background:var(--surface-card); border:1.5px solid var(--border-default); }
+.dana-textarea:focus-within { border-color:var(--brand-primary); box-shadow:var(--shadow-focus); }
+.dana-field-label { font-family:var(--font-body); font-weight:700; font-size:14px; color:var(--text-secondary); margin-bottom:8px; display:block; }
+.dana-field-error { font-family:var(--font-body); font-size:14px; color:var(--error-500); margin-top:8px; display:block; }
+
+/* Card — Designer: a Div Block */
+.dana-card { background:var(--surface-card); color:var(--text-primary); border-radius:var(--radius-lg); padding:20px; border:1px solid var(--border-subtle); }
+.dana-card--elevated { box-shadow:var(--shadow-md); border:none; }
+.dana-card--inverse { background:var(--surface-inverse); color:var(--text-on-inverse); border:none; }
+
+/* Progress steps — Designer: a flex Div of repeated step groups + connector divs */
+.dana-steps { display:flex; align-items:center; gap:8px; }
+.dana-steps__connector { flex:1; height:2px; background:var(--border-subtle); margin-bottom:18px; }
+.dana-steps__connector.is-done { background:var(--brand-primary); }
+.dana-step { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.dana-step__dot { width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-family:var(--font-body); font-weight:700; font-size:14px;
+  background:var(--surface-sunken); color:var(--text-muted); }
+.dana-step__label { font-family:var(--font-body); font-size:14px; color:var(--text-muted); }
+.dana-step.is-current .dana-step__dot { background:var(--surface-card); border:2px solid var(--brand-primary); color:var(--brand-primary); }
+.dana-step.is-current .dana-step__label, .dana-step.is-done .dana-step__label { color:var(--text-primary); }
+.dana-step.is-done .dana-step__dot { background:var(--brand-primary); color:var(--text-on-brand); }
+
+/* Capture method tabs — Designer: Div grid of 4 buttons */
+.dana-capture-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; background:var(--surface-sunken); padding:6px; border-radius:var(--radius-xl); }
+.dana-capture-tab { display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 4px; min-height:48px; border-radius:var(--radius-lg);
+  border:none; cursor:pointer; background:transparent; color:var(--text-secondary); font-family:var(--font-body); font-weight:700; font-size:14px;
+  transition:background var(--duration-fast) var(--ease-standard); }
+.dana-capture-tab.is-active { background:var(--surface-card); box-shadow:var(--shadow-sm); color:var(--brand-primary); }
+.dana-capture-tab__icon { font-size:22px; }
