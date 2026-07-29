@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Balance Trainer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="app">
+
+  <!-- SETUP SCREEN -->
+  <section id="screen-setup" class="screen active">
+    <h1>Balance Trainer</h1>
+    <p class="subtitle">Set your phone on the balance board, pick a session length, and follow the moves.</p>
+
+    <div class="duration-picker" role="group" aria-label="Session duration">
+      <button class="duration-btn" data-minutes="5">5 min</button>
+      <button class="duration-btn selected" data-minutes="10">10 min</button>
+      <button class="duration-btn" data-minutes="15">15 min</button>
+    </div>
+
+    <button id="start-btn" class="primary-btn">Start Session</button>
+    <p id="setup-error" class="error-text" hidden></p>
+  </section>
+
+  <!-- CALIBRATION SCREEN -->
+  <section id="screen-calibrate" class="screen">
+    <h2>Get Steady</h2>
+    <p class="subtitle">Stand on the board, hold still. Calibrating&hellip;</p>
+    <div class="calibrate-ring"></div>
+  </section>
+
+  <!-- SESSION SCREEN -->
+  <section id="screen-session" class="screen">
+    <div class="hud">
+      <span id="time-left">00:00</span>
+      <span id="score">0 / 0</span>
+    </div>
+
+    <div id="move-card" class="move-card">
+      <div id="move-icon" class="move-icon">&ndash;</div>
+      <div id="move-label" class="move-label">Get ready</div>
+    </div>
+
+    <div class="live-indicator">
+      <div class="live-track">
+        <div id="live-dot" class="live-dot"></div>
+      </div>
+      <p class="live-caption">Your board (live)</p>
+    </div>
+
+    <button id="stop-btn" class="secondary-btn">End Session</button>
+  </section>
+
+  <!-- SUMMARY SCREEN -->
+  <section id="screen-summary" class="screen">
+    <h2>Session Complete</h2>
+    <p class="subtitle" id="summary-duration"></p>
+    <div class="summary-score" id="summary-score">0%</div>
+    <p class="subtitle">moves matched</p>
+    <button id="restart-btn" class="primary-btn">Do Another</button>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
