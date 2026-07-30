@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "webflow-beta": {
+      "type": "http",
+      "url": "https://mcp.webflow.com/beta/mcp"
+    }
+  }
+}
