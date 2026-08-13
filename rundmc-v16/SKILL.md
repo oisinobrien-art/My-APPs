@@ -83,11 +83,17 @@ before diagnosing.
    hypothesis via the simplicity ladder; classify category (drives the
    confidence threshold, see `brain/config/confidence-thresholds.md`) and mode.
 3. **Recall.** Grep `brain/INDEX.md` for tags matching the hypothesis/category.
-   Load only the matched cells. If a cell flags a tool-routing rule, note it —
-   do not fetch yet, that happens in step 4. If no cells match (brain still
-   empty for this area), fall back: consult up to 3 candidate full theme files
-   to confirm or correct the hypothesis, per V13's "themes confirm, not seed"
-   rule.
+   Load only the matched cells. If a matched cell lists `confused_with`, also
+   load the lookalike cell(s) it names, even though they may not have matched
+   on tags themselves — then resolve which one actually applies by checking
+   each side's `discriminator` against this ticket's account state (see
+   "Disambiguating similar signals" below). If a matched cell lists
+   `combine_with`, treat its fact as unconfirmed until the listed cells are
+   also confirmed for this ticket. If a cell flags a tool-routing rule, note
+   it — do not fetch yet, that happens in step 4. If no cells match (brain
+   still empty for this area), fall back: consult up to 3 candidate full
+   theme files to confirm or correct the hypothesis, per V13's "themes
+   confirm, not seed" rule.
 4. **Targeted pull.** Fetch only what a matched cell (or, in fallback, a
    theme's "what to check" section) explicitly calls for — a specific Stripe
    field, a specific Datadog trace, not a broad account dump. Security
@@ -140,6 +146,26 @@ call for different next steps:
 - **Genuine ambiguity** — two or more hypotheses fit the evidence about
   equally well. Next step: find the single fact that discriminates between
   them — rule one out, don't gather more evidence for all of them.
+
+## Disambiguating similar signals
+
+Two cells can share every tag and still lead to different outcomes (e.g. an
+agency-managed workspace guest vs. an in-house team guest). Tags alone can't
+tell them apart — that's what `discriminator` and `confused_with` are for
+(see `brain/cells/_TEMPLATE.md`). At step 3:
+
+- Never pick a cell just because it tag-matched if it lists `confused_with`.
+  Load the lookalike too and check both discriminators.
+- The discriminator should usually be answerable from account state already
+  gathered at step 1. If it isn't, that's a step 4 targeted pull, not a
+  guess.
+- This is the same "genuine ambiguity — find the fact that discriminates"
+  move from "Why confidence is stuck" below, just applied one layer earlier:
+  at recall, before a hypothesis is even confirmed, instead of at the final
+  confidence gate.
+- A cell with `combine_with` entries is not standalone evidence. If those
+  entries aren't independently confirmed for this ticket, treat this cell's
+  fact as an evidence gap, same as any other unconfirmed hypothesis.
 
 ## Cells as confirmation, not seed
 

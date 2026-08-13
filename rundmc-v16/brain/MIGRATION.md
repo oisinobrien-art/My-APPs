@@ -47,6 +47,30 @@ Do **not** migrate:
   its own — that's a question, not a fact. It belongs in the loop's step 4
   (targeted pull) or step 7 (B checkpoint), not in a cell.
 
+## Watch for lookalikes while migrating
+
+Some tickets look identical on the surface but resolve differently depending
+on one underlying fact (e.g. an agency-managed workspace guest vs. an
+in-house team guest — see `brain/cells/_EXAMPLE-DISAMBIGUATION.md`). While
+migrating, if you notice two facts you're extracting could be confused for
+each other:
+
+1. Give each its own cell — don't merge them and don't write one as a
+   caveat inside the other.
+2. Fill in `discriminator` on both: the one checkable fact that tells them
+   apart. If it's not something already visible in account state, name
+   exactly where to check it (this becomes tool-routing content).
+3. Set `confused_with` on both, pointing at each other.
+4. Update the index hook line on both to say so explicitly (see
+   `brain/INDEX.md`'s format notes) — catching this at the grep stage is
+   cheaper than catching it after the full cell is loaded.
+
+If a fact only makes sense combined with another (e.g. a rule that only
+applies given some other condition is also true), don't write it as a
+standalone absolute cell — use `combine_with` to point at the cell(s) it
+depends on instead of folding a compound "if X and Y" statement into one
+cell's fact.
+
 ## One cell per discrete fact, not one cell per theme
 
 A theme with 4 real gotchas becomes 4 cells, each independently gradable and

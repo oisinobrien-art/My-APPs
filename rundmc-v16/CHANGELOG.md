@@ -28,6 +28,13 @@
 - Living-file root, hard rules, security pre-flight, simplicity ladder,
   "confirm not seed" guardrail, drafting voice, and Zendesk draft format
   carried over from V13 unchanged.
+- Added disambiguation fields to the cell schema: `discriminator`,
+  `confused_with`, `combine_with`. Fixes the case where two cells share every
+  tag but resolve differently (e.g. agency-managed vs in-house team guest) —
+  recall now must check a named discriminating fact before applying either,
+  rather than picking whichever cell tag-matched first. See
+  `brain/cells/_EXAMPLE-DISAMBIGUATION.md` and SKILL.md's "Disambiguating
+  similar signals" section.
 
 ## V13 (7 Jul 2026)
 

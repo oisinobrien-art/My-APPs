@@ -16,7 +16,10 @@ line here every time a new cell is written (step 8, on yes).
 - `tier` — `fact` or `advisory`. Most cells are `fact`.
 - hook — the one-line summary shown when this line matches a grep; if this
   alone is enough to resolve the ticket, the cell has done its job without
-  ever being opened in full.
+  ever being opened in full. If the cell has a lookalike (see
+  `confused_with` in the cell file), say so in the hook, e.g. "Agency-managed
+  guest — NOT the same as in-house guest, see RD-102" — the cheapest place to
+  catch a mix-up is before the cell body is even loaded.
 
 ## Cells
 
