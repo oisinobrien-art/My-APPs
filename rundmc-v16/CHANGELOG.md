@@ -1,5 +1,21 @@
 # RunDMC CHANGELOG
 
+## V16 pilot migration (13 Aug 2026)
+
+- Migrated 40 cells (RD-001 through RD-040) from 10 themes spanning billing,
+  security, general-config, and bug-report categories. Indexed in
+  `brain/INDEX.md`. See `brain/MIGRATION.md` "Pilot status" for exactly
+  which themes, the source caveat (migrated from the bundled V9-baseline
+  corpus, not the real Mac repo directly), and what's still untouched
+  (52 of 62 real themes, plus 6 newer ones never in this bundle).
+- Two real disambiguation pairs surfaced from real content: RD-019/RD-020
+  (admin refund vs. cancellation request) and RD-027/RD-028 (archive vs.
+  permanent deletion) — both using `discriminator`/`confused_with` for
+  genuine lookalike cases, not the earlier hypothetical example.
+- Themes were picked for category spread, not ticket volume — no volume
+  data available from this session. Re-prioritize the remaining 52 against
+  real ticket frequency before continuing.
+
 ## V16 (13 Aug 2026) — framework stage
 
 - Added `brain/` — a tagged cell/index layer (`INDEX.md`, `cells/RD-NNN-*.md`,

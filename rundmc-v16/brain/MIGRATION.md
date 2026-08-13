@@ -6,6 +6,43 @@ Filesystem MCP connected to the real `runDMC` repo
 session — the theme files live only on that machine. This guide is what to
 hand that session.
 
+## Pilot status (done from this cloud session, RD-001 through RD-040)
+
+40 cells across 10 themes are already migrated and indexed — see
+`brain/INDEX.md`. Two important caveats about this pilot batch:
+
+1. **Source**: migrated from the bundled V9-baseline theme corpus in this
+   sandbox, not the real Mac repo directly (no filesystem access to it from
+   here). Per your own V12 CHANGELOG, that bundle IS 56 of the real 62
+   themes as of 29 Jun 2026 — genuine content, not placeholders — but if any
+   of these 10 got edited by a gap-write since then, the real theme file may
+   have since diverged slightly from what got migrated here. Worth a quick
+   diff against the real files before trusting these blindly.
+2. **Themes migrated**: `billing-downgrade-open-invoice-check`,
+   `dns-webflow-is-not-a-dns-host`, `dns-ssl-not-provisioning`,
+   `cms-csv-import-reference-field-mismatch`,
+   `security-role-permissions-mismatch`, `security-shared-credentials`,
+   `siteconfig-permanent-deletion-request`,
+   `admin-archive-vs-delete-confusion`, `ecommerce-checkout-failures`,
+   `api-rate-limit-429`. Picked for category spread (billing, security,
+   general-config, bug-report), not ticket volume — no volume data was
+   available from this session. **Reorder this list against your real
+   ticket volume before doing the remaining 52** — if a low-volume theme
+   from this batch turns out to matter less than a high-volume one still
+   untouched, prioritize the untouched one next.
+3. **Two real disambiguation pairs came out of this batch**, not just the
+   earlier hypothetical example: RD-019/RD-020 (admin refund request vs.
+   admin cancellation request — same role, same billing domain, opposite
+   outcome) and RD-027/RD-028 (archive vs. permanent deletion — same
+   customer phrasing "delete my site," opposite outcome). Both use
+   `discriminator`/`confused_with` for real. Worth reading as a model for
+   the next batch.
+4. **Still untouched**: the other 52 of the 62 real themes, plus the 6
+   newer ones that were never in this bundle at all (siblings called out in
+   CHANGELOG.md's "Known follow-ups": the DNS and CMS cross-reference pairs
+   — worth checking whether any of RD-005 through RD-016 already cover
+   them).
+
 ## Do not do all 62 themes at once
 
 Pilot on 5-10 of the highest-volume themes first. Validate that the cells
