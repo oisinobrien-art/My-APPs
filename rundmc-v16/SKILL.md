@@ -234,3 +234,11 @@ in one action without the chat rendering it first.
 - Diagnose from the customer's own words.
 - Check the internal KB (cells first, themes in fallback) before drafting.
 - Use parallel tool fetches.
+- Recall (step 3) is never skipped, not even in fast mode on a ticket that
+  looks simple. Grepping `brain/INDEX.md` is near-free; skipping it
+  re-derives something the brain may already know and repeats a known
+  mistake — the exact cost this design exists to avoid.
+- Never write a fact directly into this file. `SKILL.md` is the router and
+  the loop; it stays thin. A new durable fact is always a cell (step 8), never
+  a paragraph added here. If you're tempted to add a caveat straight into a
+  step above, that caveat belongs in `brain/cells/` instead.

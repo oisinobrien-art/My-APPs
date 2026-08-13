@@ -20,6 +20,19 @@ skill definition, brain schema, and threshold config only.
     table, starting values.
   - `MIGRATION.md` — the guide for the next phase: transposing facts from
     your real 62 theme files into cells.
+  - `MAINTENANCE.md` — cell lifecycle (active/stale/retired), ID discipline,
+    and consolidation rules for once the cell count grows.
+  - `cells/_EXAMPLE-DISAMBIGUATION.md` — worked example of two cells that
+    look alike but resolve differently (`discriminator`/`confused_with`).
+
+## Borrowed from neurodynamicbrain
+
+A few operating rules were harvested from the `neurodynamicbrain` cells
+copied into this repo earlier — not the domain-specific ones (Terraform,
+EKS, ffmpeg), but the ones about running a brain generically: recall is
+never skipped (B-128), the router stays thin and facts live in cells only
+(B-061), and cell lifecycle/ID discipline (B-022) — now `SKILL.md`'s Hard
+rules and `brain/MAINTENANCE.md` respectively.
 
 ## Why it's a separate folder, not an edit to rundmcv13
 

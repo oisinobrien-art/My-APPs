@@ -35,6 +35,12 @@
   rather than picking whichever cell tag-matched first. See
   `brain/cells/_EXAMPLE-DISAMBIGUATION.md` and SKILL.md's "Disambiguating
   similar signals" section.
+- Harvested three operating rules from the `neurodynamicbrain` cells copied
+  into this repo (not the domain-specific ones — Terraform/EKS/ffmpeg don't
+  transfer, brain-hygiene rules do): recall is never skipped even on a
+  simple-looking ticket (from B-128), the skill file stays a thin router and
+  never holds a fact directly (from B-061), and a new `brain/MAINTENANCE.md`
+  covering cell lifecycle and ID discipline (from B-022).
 
 ## V13 (7 Jul 2026)
 
