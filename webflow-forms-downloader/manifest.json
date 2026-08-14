@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Webflow Forms Downloader",
+  "version": "1.0.0",
+  "description": "Download all form submissions from a Webflow site using your API key and Site ID.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "downloads"],
+  "host_permissions": ["https://api.webflow.com/*"]
+}

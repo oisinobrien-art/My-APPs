@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Webflow Forms Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Webflow Forms Downloader</h1>
+
+    <label for="apiKey">API Key</label>
+    <input type="password" id="apiKey" placeholder="Webflow API token" autocomplete="off" />
+
+    <label for="siteId">Site ID</label>
+    <input type="text" id="siteId" placeholder="e.g. 5f4b..." autocomplete="off" />
+
+    <label class="checkbox">
+      <input type="checkbox" id="rememberMe" />
+      Remember these on this device
+    </label>
+
+    <div class="format-row">
+      <span>Download as:</span>
+      <label class="radio"><input type="radio" name="format" value="csv" checked /> CSV (per form)</label>
+      <label class="radio"><input type="radio" name="format" value="json" /> JSON (combined)</label>
+    </div>
+
+    <button id="fetchBtn">Fetch &amp; Download Forms</button>
+
+    <div id="status" class="status"></div>
+
+    <p class="hint">
+      Your API key is stored only in this browser's local storage (if you opt in) and is sent
+      directly to Webflow's API — never to any third-party server.
+    </p>
+  </body>
+  <script src="popup.js"></script>
+</html>
