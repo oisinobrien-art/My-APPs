@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: formvault
+      POSTGRES_PASSWORD: formvault
+      POSTGRES_DB: formvault
+    ports:
+      - "5432:5432"
+    volumes:
+      - formvault_pgdata:/var/lib/postgresql/data
+
+volumes:
+  formvault_pgdata:

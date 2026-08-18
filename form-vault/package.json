@@ -1,0 +1,41 @@
+{
+  "name": "form-vault",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Form Vault — unified, filterable submissions table across every form on a connected Webflow site, fixing the form-rename data-loss bug.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "db:seed": "NODE_OPTIONS=--conditions=react-server tsx prisma/seed.ts"
+  },
+  "prisma": {
+    "seed": "NODE_OPTIONS=--conditions=react-server tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "next": "^16.3.1",
+    "react": "^19.0.8",
+    "react-dom": "^19.0.8",
+    "server-only": "^0.0.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "prisma": "^6.19.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "overrides": {
+    "deepmerge-ts": "^8.0.1"
+  }
+}

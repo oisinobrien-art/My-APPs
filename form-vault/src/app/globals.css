@@ -1,0 +1,125 @@
+/*
+ * Design tokens recreated from the Brand Studio Design System per the
+ * handoff spec (design_handoff_form_vault/README.md "Design Tokens").
+ * Webflow's actual DS bundle/fonts are internal assets and aren't bundled
+ * into this public app — per the handoff's own fidelity note ("substituting
+ * equivalent primitives if you don't have access to the same DS bundle"),
+ * these are hand-recreated with a close system-font stack instead of
+ * WF Visual Sans.
+ */
+:root {
+  --primary-text: #080808;
+  --fg-2: #5a5a5a;
+  --fg-3: #ababab;
+  --primary-bg: #ffffff;
+  --primary-bg-2: #f0f0f0;
+  --primary-border: #e0e0e0;
+  --primary-blue: #146ef5;
+  --wf-blue: #146ef5;
+  --wf-blue-600: #0d5bd6;
+  --wf-orange: #b25b00;
+  --wf-bg-orange: #fcefe0;
+
+  --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --shadow-lg: 0 20px 60px rgba(8, 8, 8, 0.35);
+  --radius-input: 4px;
+  --radius-card: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-text);
+  color: var(--primary-text);
+  background: var(--primary-bg-2);
+}
+
+a {
+  color: var(--primary-blue);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--wf-blue-600);
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+select {
+  font-family: var(--font-text);
+}
+
+.wf-h4 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.wf-h5 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.wf-paragraph {
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.wf-paragraph-sm {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.wf-caption {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wf-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: 4px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+.wf-tag--outline {
+  border: 1px solid var(--primary-border);
+  color: var(--fg-2);
+  background: transparent;
+}
+
+.wf-tag--sm {
+  font-size: 11px;
+}
+
+tbody tr:hover td {
+  background: #fafafa;
+}
+
+::placeholder {
+  color: var(--fg-3);
+}

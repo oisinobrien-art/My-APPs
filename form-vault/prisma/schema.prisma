@@ -1,0 +1,203 @@
+// Form Vault data model.
+//
+// Multi-tenancy: every row that holds customer data hangs off SiteConnection,
+// which is scoped to a single first-party User. Every query in the app must
+// filter through SiteConnection.userId — see src/lib/db/scoped.ts, which is
+// the only place allowed to read Form/Submission/CanonicalFormGroup data.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// A Form Vault account. Identity is a signed session cookie (see
+/// src/lib/auth/session.ts) rather than a password login — there is nothing
+/// for a reviewer/user to sign up for beyond clicking "Connect with Webflow".
+/// webflowAuthorizerEmail is a best-effort dedup key: if Webflow's token
+/// introspection response exposes the authorizing user's email, we reuse the
+/// existing User instead of minting a new one so reconnecting the same
+/// Webflow account (even from a different browser) doesn't fragment data
+/// across two Form Vault accounts.
+model User {
+  id                     String   @id @default(cuid())
+  webflowAuthorizerEmail String?  @unique
+  isDemo                 Boolean  @default(false)
+  createdAt              DateTime @default(now())
+
+  siteConnections SiteConnection[]
+}
+
+enum SyncStatus {
+  PENDING
+  SYNCING
+  READY
+  ERROR
+}
+
+/// One row per (User, Webflow site) authorization — "one access + refresh
+/// token per authorized site, keyed to the installing user and site_id."
+/// Reconnecting the same site updates this row in place rather than
+/// duplicating it (see the @@unique below).
+model SiteConnection {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  webflowSiteId  String
+  siteName       String
+  siteShortName  String?
+  workspaceId    String?
+  colorHex       String // deterministic display color; Webflow's API has no per-site brand color
+
+  // Tokens are AES-256-GCM encrypted at rest (src/lib/encryption.ts). Never
+  // select these into a response body or log line — see src/lib/db/scoped.ts.
+  accessTokenEnc  String
+  refreshTokenEnc String?
+  tokenExpiresAt  DateTime?
+  scope           String
+
+  syncStatus    SyncStatus @default(PENDING)
+  lastSyncedAt  DateTime?
+  lastFullSyncAt DateTime?
+  syncError     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  forms         Form[]
+  submissions   Submission[]
+  formGroups    CanonicalFormGroup[]
+  matchSuggestions FormMatchSuggestion[]
+  syncJobs      SyncJob[]
+
+  @@unique([userId, webflowSiteId])
+  @@index([userId])
+}
+
+/// A user-confirmed (or auto-assigned 1:1) group of raw Webflow form_ids that
+/// should be treated as "the same form" in the unified table. Every Form
+/// belongs to exactly one group; groups with >1 form get the "and others"
+/// badge. Canonical grouping is never automatic across a merge — see
+/// FormMatchSuggestion for the review step.
+model CanonicalFormGroup {
+  id               String   @id @default(cuid())
+  siteConnectionId String
+  siteConnection   SiteConnection @relation(fields: [siteConnectionId], references: [id], onDelete: Cascade)
+  canonicalName    String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  forms Form[]
+
+  @@index([siteConnectionId])
+}
+
+/// A raw Webflow form (stable webflow form id as PK, so re-sync is a plain
+/// upsert). fieldsSchema is the normalized field-name/type map used by the
+/// canonical-grouping heuristic.
+model Form {
+  id               String   @id // Webflow form id
+  siteConnectionId String
+  siteConnection   SiteConnection @relation(fields: [siteConnectionId], references: [id], onDelete: Cascade)
+  displayName      String
+  fieldsSchema     Json
+  isArchived       Boolean  @default(false)
+  webflowCreatedOn DateTime?
+  webflowUpdatedOn DateTime?
+
+  canonicalGroupId String?
+  canonicalGroup   CanonicalFormGroup? @relation(fields: [canonicalGroupId], references: [id], onDelete: SetNull)
+
+  submissions Submission[]
+  suggestionsAsA FormMatchSuggestion[] @relation("SuggestionFormA")
+  suggestionsAsB FormMatchSuggestion[] @relation("SuggestionFormB")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([siteConnectionId])
+  @@index([canonicalGroupId])
+}
+
+enum MatchSuggestionStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+}
+
+/// A detected candidate rename/duplicate pair, surfaced in the UI as
+/// "Rename detected" for the user to confirm, reject, or leave pending.
+/// Never auto-merged (product requirement: this is a judgment call).
+model FormMatchSuggestion {
+  id               String   @id @default(cuid())
+  siteConnectionId String
+  siteConnection   SiteConnection @relation(fields: [siteConnectionId], references: [id], onDelete: Cascade)
+  formAId          String
+  formA            Form     @relation("SuggestionFormA", fields: [formAId], references: [id], onDelete: Cascade)
+  formBId          String
+  formB            Form     @relation("SuggestionFormB", fields: [formBId], references: [id], onDelete: Cascade)
+  similarity       Float
+  status           MatchSuggestionStatus @default(PENDING)
+  createdAt        DateTime @default(now())
+  resolvedAt       DateTime?
+
+  @@unique([formAId, formBId])
+  @@index([siteConnectionId, status])
+}
+
+/// A single form submission. dataJson keeps the full raw field map (so
+/// re-deriving name/email/message heuristics later doesn't require
+/// re-fetching from Webflow); name/email/message are lifted out at sync time
+/// for fast search/sort. siteConnectionId is denormalized from Form purely
+/// so every submissions query can filter/isolate by it without a join.
+model Submission {
+  id               String   @id // Webflow submission id
+  formId           String
+  form             Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+  siteConnectionId String
+  siteConnection   SiteConnection @relation(fields: [siteConnectionId], references: [id], onDelete: Cascade)
+
+  name        String?
+  email       String?
+  message     String?
+  dataJson    Json
+  submittedAt DateTime
+
+  createdAt DateTime @default(now())
+
+  @@index([siteConnectionId, submittedAt])
+  @@index([formId])
+}
+
+enum SyncKind {
+  FULL
+  INCREMENTAL
+}
+
+enum SyncJobStatus {
+  PENDING
+  RUNNING
+  DONE
+  ERROR
+}
+
+/// Background sync bookkeeping. A full sync paginates every submission for a
+/// site; an incremental sync only looks back to lastSyncedAt. See
+/// src/lib/sync/syncSite.ts and the /api/cron/sync route.
+model SyncJob {
+  id               String   @id @default(cuid())
+  siteConnectionId String
+  siteConnection   SiteConnection @relation(fields: [siteConnectionId], references: [id], onDelete: Cascade)
+  kind             SyncKind
+  status           SyncJobStatus @default(PENDING)
+  cursorOffset     Int      @default(0)
+  submissionsSynced Int     @default(0)
+  startedAt        DateTime?
+  finishedAt       DateTime?
+  error            String?
+  createdAt        DateTime @default(now())
+
+  @@index([siteConnectionId, status])
+}
